@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package product;
+
+option go_package = "./proto";
+
+service ProductService {
+  rpc CreateProduct (CreateProductRequest) returns (Product) {}
+  rpc GetProduct (GetProductRequest) returns (Product) {}
+  rpc GetAllProducts (Empty) returns (ProductList) {}
+  rpc UpdateProduct (UpdateProductRequest) returns (Product) {}
+  rpc DeleteProduct (DeleteProductRequest) returns (DeleteProductResponse) {}
+}
+
+message Product {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+  int32 stock = 5;
+  string createdAt = 6;
+}
+
+message CreateProductRequest {
+  string name = 1;
+  string description = 2;
+  double price = 3;
+  int32 stock = 4;
+}
+
+message GetProductRequest {
+  string id = 1;
+}
+
+message UpdateProductRequest {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+  int32 stock = 5;
+}
+
+message DeleteProductRequest {
+  string id = 1;
+}
+
+message DeleteProductResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message ProductList {
+  repeated Product products = 1;
+}
+
+message Empty {}
